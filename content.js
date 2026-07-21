@@ -55,12 +55,12 @@
     if (color === 'dark') {
       return [
         'html { background-color: #0d1117 !important; color-scheme: dark !important; }',
-        '*, *::before, *::after { color: #c9d1d9 !important; border-color: #30363d !important; }',
+        '*, *::before, *::after { background-color: transparent !important; color: #c9d1d9 !important; border-color: #30363d !important; }',
         'a { color: #58a6ff !important; }',
         'a:visited { color: #8957e5 !important; }',
-        'input, textarea, select, button { background-color: #21262d !important; color: #c9d1d9 !important; }',
-        'code, pre { background-color: #161b22 !important; }',
-        'img:not([src*=".svg"]):not([src*="logo"]):not([src*="icon"]) { filter: brightness(0.8) !important; }'
+        'input:not([type="image"]):not([type="radio"]):not([type="checkbox"]), textarea, select, button, [contenteditable] { background-color: #21262d !important; }',
+        'code, pre, kbd, samp { background-color: #161b22 !important; }',
+        'img:not([src*=".svg"]):not([src*="logo"]):not([src*="icon"]):not([src*="badge"]) { filter: brightness(0.8) !important; }'
       ].join(' ');
     }
     return '';
