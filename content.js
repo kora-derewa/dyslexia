@@ -81,6 +81,17 @@
     return '';
   }
 
+  function getIconCSS() {
+    return [
+      '.fa, .fa::before { font-family: "FontAwesome" !important; }',
+      '.fas, .fas::before, .far, .far::before, .fal, .fal::before, .fad, .fad::before { font-family: "Font Awesome 5 Free" !important; }',
+      '.fab, .fab::before { font-family: "Font Awesome 5 Brands" !important; }',
+      '.x-fa, .x-fa::before, .x-tree-icon, .x-tree-icon::before, .x-btn-icon-el, .x-btn-icon-el::before, .x-action-col-icon, .x-action-col-icon::before { font-family: "FontAwesome" !important; }',
+      '[class*=" glyphicon"], [class*=" glyphicon"]::before { font-family: "Glyphicons Halflings" !important; }',
+      '.material-icons, .material-icons::before { font-family: "Material Icons" !important; }'
+    ].join('\n');
+  }
+
   function applyFont() {
     if (!enabled) return;
     if (!styleEl) {
@@ -88,7 +99,7 @@
       styleEl.id = 'opendyslexic-style';
       document.documentElement.insertBefore(styleEl, document.head || document.documentElement.firstChild);
     }
-    styleEl.textContent = getFontCSS() + '\n' + getRuleCSS(currentOpts);
+    styleEl.textContent = getFontCSS() + '\n' + getRuleCSS(currentOpts) + '\n' + getIconCSS();
   }
 
   function injectBgCSS(color) {
