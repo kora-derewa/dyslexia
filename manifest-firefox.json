@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
-  "name": "OpenDyslexic",
-  "version": "1.0.0",
+  "name": "opendyskexix",
+  "version": "1.1.0",
   "description": "Zastępuje czcionki na stronach internetowych czytelną czcionką OpenDyslexic. Замяняе шрыфты на чытэльны шрыфт OpenDyslexic.",
   "homepage_url": "https://github.com/kora-derewa/dyslexia",
   "author": "dyslexia-extension",

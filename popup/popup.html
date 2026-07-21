@@ -17,17 +17,17 @@
       <span id="status-text">Enabled</span>
     </div>
 
-    <div class="section">
-      <label class="section-label" id="lang-label">Language</label>
-      <select id="lang-select">
-        <option value="pl">Polski</option>
-        <option value="be">Беларуская</option>
-        <option value="en">English</option>
-      </select>
-    </div>
+    <details id="settings-details" open>
+      <summary id="settings-summary">Settings</summary>
 
-    <details id="advanced-details">
-      <summary id="advanced-summary">Advanced options</summary>
+      <div class="section">
+        <label class="section-label" id="lang-label">Language</label>
+        <select id="lang-select">
+          <option value="pl">Polski</option>
+          <option value="be">Беларуская</option>
+          <option value="en">English</option>
+        </select>
+      </div>
 
       <div class="section">
         <label class="checkbox-row">
@@ -38,33 +38,45 @@
 
       <div class="section">
         <label class="section-label" id="opt-size-label">Font size</label>
-        <div class="slider-row">
-          <input type="range" id="opt-size" min="60" max="200" value="100" step="5">
-          <span id="opt-size-val">100%</span>
+        <div class="opt-row">
+          <button class="step-btn" data-target="opt-size" data-dir="-1">−</button>
+          <input type="range" id="opt-size" min="90" max="110" value="100" step="1">
+          <button class="step-btn" data-target="opt-size" data-dir="1">+</button>
+          <input type="number" id="opt-size-num" min="90" max="110" value="100" class="num-input">
+          <span class="num-suffix">%</span>
         </div>
       </div>
 
       <div class="section">
         <label class="section-label" id="opt-ls-label">Letter spacing</label>
-        <div class="slider-row">
-          <input type="range" id="opt-ls" min="0" max="30" value="5" step="1">
-          <span id="opt-ls-val">0.05em</span>
+        <div class="opt-row">
+          <button class="step-btn" data-target="opt-ls" data-dir="-1">−</button>
+          <input type="range" id="opt-ls" min="0" max="10" value="5" step="1">
+          <button class="step-btn" data-target="opt-ls" data-dir="1">+</button>
+          <input type="number" id="opt-ls-num" min="0" max="10" value="5" class="num-input" step="0.01">
+          <span class="num-suffix" id="opt-ls-suffix">em</span>
         </div>
       </div>
 
       <div class="section">
         <label class="section-label" id="opt-ws-label">Word spacing</label>
-        <div class="slider-row">
-          <input type="range" id="opt-ws" min="0" max="50" value="10" step="1">
-          <span id="opt-ws-val">0.10em</span>
+        <div class="opt-row">
+          <button class="step-btn" data-target="opt-ws" data-dir="-1">−</button>
+          <input type="range" id="opt-ws" min="0" max="15" value="10" step="1">
+          <button class="step-btn" data-target="opt-ws" data-dir="1">+</button>
+          <input type="number" id="opt-ws-num" min="0" max="15" value="10" class="num-input" step="0.01">
+          <span class="num-suffix" id="opt-ws-suffix">em</span>
         </div>
       </div>
 
       <div class="section">
         <label class="section-label" id="opt-lh-label">Line height</label>
-        <div class="slider-row">
-          <input type="range" id="opt-lh" min="100" max="250" value="150" step="5">
-          <span id="opt-lh-val">1.5</span>
+        <div class="opt-row">
+          <button class="step-btn" data-target="opt-lh" data-dir="-1">−</button>
+          <input type="range" id="opt-lh" min="100" max="200" value="150" step="1">
+          <button class="step-btn" data-target="opt-lh" data-dir="1">+</button>
+          <input type="number" id="opt-lh-num" min="100" max="200" value="150" class="num-input" step="0.1">
+          <span class="num-suffix" id="opt-lh-suffix"></span>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-const STORAGE_PREFIX = 'opendyslexic_';
+const PREFIX = 'opendyslexic_';
 
 const DEFAULTS = {
   enabled: true,
@@ -16,8 +16,8 @@ const i18n = {
     title: 'dyslexia by derewa',
     enabled: 'W\u0142\u0105czony',
     disabled: 'Wy\u0142\u0105czony',
+    settings: 'Ustawienia',
     langLabel: 'J\u0119zyk',
-    advanced: 'Opcje zaawansowane',
     bold: 'Pogrubienie tekstu',
     fontSize: 'Rozmiar czcionki',
     letterSpacing: 'Odst\u0119py mi\u0119dzy literami',
@@ -33,8 +33,8 @@ const i18n = {
     title: 'dyslexia by derewa',
     enabled: '\u0423\u043a\u043b\u044e\u0447\u0430\u043d\u044b',
     disabled: '\u0412\u044b\u043a\u043b\u044e\u0447\u0430\u043d\u044b',
+    settings: '\u041d\u0430\u043b\u0430\u0434\u044b',
     langLabel: '\u041c\u043e\u0432\u0430',
-    advanced: '\u041f\u0430\u0448\u044b\u0440\u0430\u043d\u044b\u044f \u043d\u0430\u043b\u0430\u0434\u044b',
     bold: '\u0422\u043b\u0443\u0441\u0442\u044b \u0442\u044d\u043a\u0441\u0442',
     fontSize: '\u041f\u0430\u043c\u0435\u0440 \u0448\u0440\u044b\u0444\u0442\u0430',
     letterSpacing: '\u041f\u0440\u0430\u0431\u0435\u043b \u043f\u0430\u043c\u0456\u0436 \u043b\u0456\u0442\u0430\u0440\u0430\u043c\u0456',
@@ -50,14 +50,14 @@ const i18n = {
     title: 'dyslexia by derewa',
     enabled: 'Enabled',
     disabled: 'Disabled',
+    settings: 'Settings',
     langLabel: 'Language',
-    advanced: 'Advanced options',
     bold: 'Bold text',
     fontSize: 'Font size',
     letterSpacing: 'Letter spacing',
     wordSpacing: 'Word spacing',
     lineHeight: 'Line height',
-    bgLabel: 'Background color',
+    bgLabel: 'Background',
     bgNone: 'None',
     bgCream: 'Cream',
     bgDark: 'Dark',
@@ -70,40 +70,45 @@ const els = {
   toggle: document.getElementById('toggle'),
   statusText: document.getElementById('status-text'),
   langSelect: document.getElementById('lang-select'),
-  advancedSummary: document.getElementById('advanced-summary'),
+  settingsDetails: document.getElementById('settings-details'),
+  settingsSummary: document.getElementById('settings-summary'),
+  langLabel: document.getElementById('lang-label'),
   optBold: document.getElementById('opt-bold'),
   optBoldLabel: document.getElementById('opt-bold-label'),
   optSize: document.getElementById('opt-size'),
-  optSizeVal: document.getElementById('opt-size-val'),
+  optSizeNum: document.getElementById('opt-size-num'),
   optSizeLabel: document.getElementById('opt-size-label'),
   optLs: document.getElementById('opt-ls'),
-  optLsVal: document.getElementById('opt-ls-val'),
+  optLsNum: document.getElementById('opt-ls-num'),
+  optLsSuffix: document.getElementById('opt-ls-suffix'),
   optLsLabel: document.getElementById('opt-ls-label'),
   optWs: document.getElementById('opt-ws'),
-  optWsVal: document.getElementById('opt-ws-val'),
+  optWsNum: document.getElementById('opt-ws-num'),
+  optWsSuffix: document.getElementById('opt-ws-suffix'),
   optWsLabel: document.getElementById('opt-ws-label'),
   optLh: document.getElementById('opt-lh'),
-  optLhVal: document.getElementById('opt-lh-val'),
+  optLhNum: document.getElementById('opt-lh-num'),
+  optLhSuffix: document.getElementById('opt-lh-suffix'),
   optLhLabel: document.getElementById('opt-lh-label'),
   optBg: document.getElementById('opt-bg'),
   optBgLabel: document.getElementById('opt-bg-label'),
   bgNone: document.getElementById('bg-none'),
   bgCream: document.getElementById('bg-cream'),
   bgDark: document.getElementById('bg-dark'),
-  langLabel: document.getElementById('lang-label'),
   resetBtn: document.getElementById('reset-btn')
 };
+
+const sliders = ['opt-size', 'opt-ls', 'opt-ws', 'opt-lh'];
 
 let currentLang = 'pl';
 
 function applyLang(lang) {
   currentLang = lang;
   const t = i18n[lang] || i18n.en;
-
   document.title = t.title;
   els.title.textContent = t.title;
+  els.settingsSummary.textContent = t.settings;
   els.langLabel.textContent = t.langLabel;
-  els.advancedSummary.textContent = t.advanced;
   els.optBoldLabel.textContent = t.bold;
   els.optSizeLabel.textContent = t.fontSize;
   els.optLsLabel.textContent = t.letterSpacing;
@@ -122,7 +127,22 @@ function updateStatusText() {
   els.statusText.textContent = els.toggle.checked ? t.enabled : t.disabled;
 }
 
-function formatSliderVal(id, val) {
+function sliderVal(id) {
+  const el = document.getElementById(id);
+  return parseInt(el.value, 10);
+}
+
+function displaySuffix(id) {
+  switch (id) {
+    case 'opt-size': return '%';
+    case 'opt-ls': return 'em';
+    case 'opt-ws': return 'em';
+    case 'opt-lh': return '';
+    default: return '';
+  }
+}
+
+function numToDisplay(id, val) {
   switch (id) {
     case 'opt-size': return val + '%';
     case 'opt-ls': return (val / 100).toFixed(2) + 'em';
@@ -132,15 +152,38 @@ function formatSliderVal(id, val) {
   }
 }
 
+function numToRaw(id, displayVal) {
+  return parseInt(displayVal, 10);
+}
+
+function syncSliderToNum(sliderId) {
+  const slider = document.getElementById(sliderId);
+  const num = document.getElementById(sliderId + '-num');
+  num.value = slider.value;
+}
+
+function syncNumToSlider(sliderId) {
+  const slider = document.getElementById(sliderId);
+  const num = document.getElementById(sliderId + '-num');
+  let v = parseFloat(num.value);
+  const min = parseInt(slider.min, 10);
+  const max = parseInt(slider.max, 10);
+  if (isNaN(v)) v = parseInt(slider.defaultValue, 10);
+  if (v < min) v = min;
+  if (v > max) v = max;
+  num.value = v;
+  slider.value = v;
+}
+
 function readSettings() {
   return {
     enabled: els.toggle.checked,
     lang: els.langSelect.value,
     bold: els.optBold.checked,
-    fontSize: parseInt(els.optSize.value, 10),
-    letterSpacing: parseInt(els.optLs.value, 10),
-    wordSpacing: parseInt(els.optWs.value, 10),
-    lineHeight: parseInt(els.optLh.value, 10),
+    fontSize: sliderVal('opt-size'),
+    letterSpacing: sliderVal('opt-ls'),
+    wordSpacing: sliderVal('opt-ws'),
+    lineHeight: sliderVal('opt-lh'),
     bgColor: els.optBg.value
   };
 }
@@ -150,84 +193,103 @@ function applySettingsToUI(settings) {
   els.langSelect.value = settings.lang;
   els.optBold.checked = settings.bold;
   els.optSize.value = settings.fontSize;
-  els.optSizeVal.textContent = formatSliderVal('opt-size', settings.fontSize);
+  els.optSizeNum.value = settings.fontSize;
   els.optLs.value = settings.letterSpacing;
-  els.optLsVal.textContent = formatSliderVal('opt-ls', settings.letterSpacing);
+  els.optLsNum.value = settings.letterSpacing;
   els.optWs.value = settings.wordSpacing;
-  els.optWsVal.textContent = formatSliderVal('opt-ws', settings.wordSpacing);
+  els.optWsNum.value = settings.wordSpacing;
   els.optLh.value = settings.lineHeight;
-  els.optLhVal.textContent = formatSliderVal('opt-lh', settings.lineHeight);
+  els.optLhNum.value = settings.lineHeight;
   els.optBg.value = settings.bgColor;
   applyLang(settings.lang);
 }
 
 function saveSettings(settings) {
-  chrome.storage.sync.set({
-    [STORAGE_PREFIX + 'enabled']: settings.enabled,
-    [STORAGE_PREFIX + 'lang']: settings.lang,
-    [STORAGE_PREFIX + 'bold']: settings.bold,
-    [STORAGE_PREFIX + 'fontSize']: settings.fontSize,
-    [STORAGE_PREFIX + 'letterSpacing']: settings.letterSpacing,
-    [STORAGE_PREFIX + 'wordSpacing']: settings.wordSpacing,
-    [STORAGE_PREFIX + 'lineHeight']: settings.lineHeight,
-    [STORAGE_PREFIX + 'bgColor']: settings.bgColor
-  });
+  const data = {};
+  for (const [key, val] of Object.entries(settings)) {
+    data[PREFIX + key] = val;
+  }
+  chrome.storage.sync.set(data);
 }
 
 function loadSettings(callback) {
   chrome.storage.sync.get(null, (data) => {
     const settings = {};
     for (const [key, def] of Object.entries(DEFAULTS)) {
-      const stored = data[STORAGE_PREFIX + key];
+      const stored = data[PREFIX + key];
       settings[key] = stored !== undefined ? stored : def;
     }
     callback(settings);
   });
 }
 
+function markChanged() {
+  saveSettings(readSettings());
+}
+
 els.toggle.addEventListener('change', () => {
-  const s = readSettings();
   updateStatusText();
-  saveSettings(s);
+  markChanged();
 });
 
 els.langSelect.addEventListener('change', () => {
-  const s = readSettings();
-  applyLang(s.lang);
-  saveSettings(s);
+  applyLang(els.langSelect.value);
+  markChanged();
 });
 
-els.optBold.addEventListener('change', () => {
-  saveSettings(readSettings());
+els.optBold.addEventListener('change', markChanged);
+
+sliders.forEach(id => {
+  const slider = document.getElementById(id);
+  const num = document.getElementById(id + '-num');
+
+  slider.addEventListener('input', () => {
+    syncSliderToNum(id);
+    markChanged();
+  });
+
+  num.addEventListener('change', () => {
+    syncNumToSlider(id);
+    markChanged();
+  });
+
+  num.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      num.blur();
+    }
+  });
 });
 
-els.optSize.addEventListener('input', () => {
-  els.optSizeVal.textContent = formatSliderVal('opt-size', els.optSize.value);
-  saveSettings(readSettings());
-});
-
-els.optLs.addEventListener('input', () => {
-  els.optLsVal.textContent = formatSliderVal('opt-ls', els.optLs.value);
-  saveSettings(readSettings());
-});
-
-els.optWs.addEventListener('input', () => {
-  els.optWsVal.textContent = formatSliderVal('opt-ws', els.optWs.value);
-  saveSettings(readSettings());
-});
-
-els.optLh.addEventListener('input', () => {
-  els.optLhVal.textContent = formatSliderVal('opt-lh', els.optLh.value);
-  saveSettings(readSettings());
-});
-
-els.optBg.addEventListener('change', () => {
-  saveSettings(readSettings());
-});
+els.optBg.addEventListener('change', markChanged);
 
 els.resetBtn.addEventListener('click', () => {
   applySettingsToUI(DEFAULTS);
   saveSettings(DEFAULTS);
+});
+
+document.querySelectorAll('.step-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.dataset.target;
+    const dir = parseInt(btn.dataset.dir, 10);
+    const slider = document.getElementById(targetId);
+    const num = document.getElementById(targetId + '-num');
+    let v = parseInt(slider.value, 10) + dir;
+    const min = parseInt(slider.min, 10);
+    const max = parseInt(slider.max, 10);
+    if (v < min) v = min;
+    if (v > max) v = max;
+    slider.value = v;
+    num.value = v;
+    markChanged();
+  });
+});
+
+els.settingsDetails.addEventListener('toggle', () => {
+  if (els.settingsDetails.open) {
+    loadSettings((settings) => {
+      applySettingsToUI(settings);
+    });
+  }
 });
 
 loadSettings((settings) => {
