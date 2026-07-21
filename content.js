@@ -50,17 +50,10 @@
 
   function pageAlreadyDark() {
     try {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return true;
       const html = document.documentElement;
-      if (html.getAttribute('data-theme') === 'dark' || html.getAttribute('data-bs-theme') === 'dark') return true;
-      const bg = document.body ? getComputedStyle(document.body).backgroundColor : '';
-      if (!bg || bg === 'transparent' || bg === 'rgba(0,0,0,0)') return false;
-      const m = bg.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
-      if (m) {
-        const [r, g, b] = [parseInt(m[1]), parseInt(m[2]), parseInt(m[3])];
-        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        return lum < 0.3;
-      }
+      return html.getAttribute('data-theme') === 'dark'
+          || html.getAttribute('data-bs-theme') === 'dark'
+          || html.getAttribute('data-color-mode') === 'dark';
     } catch (e) {}
     return false;
   }
