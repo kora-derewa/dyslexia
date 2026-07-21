@@ -40,7 +40,7 @@
     try {
       const htmlBg = getComputedStyle(document.documentElement).backgroundColor;
       const bodyBg = document.body ? getComputedStyle(document.body).backgroundColor : '';
-      const isBlank = (c) => !c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)' || c === 'rgb(255, 255, 255)';
+      const isBlank = (c) => !c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)';
       return !(isBlank(htmlBg) && isBlank(bodyBg));
     } catch (e) {
       return false;
@@ -54,11 +54,13 @@
     }
     if (color === 'dark') {
       return [
-        'html { background-color: #0d1117 !important; }',
-        'html, body { color: #c9d1d9 !important; }',
+        'html { background-color: #0d1117 !important; color-scheme: dark !important; }',
+        '*, *::before, *::after { color: #c9d1d9 !important; border-color: #30363d !important; }',
         'a { color: #58a6ff !important; }',
         'a:visited { color: #8957e5 !important; }',
-        'svg { filter: invert(1) hue-rotate(180deg) !important; }'
+        'input, textarea, select, button { background-color: #21262d !important; color: #c9d1d9 !important; }',
+        'code, pre { background-color: #161b22 !important; }',
+        'img:not([src*=".svg"]):not([src*="logo"]):not([src*="icon"]) { filter: brightness(0.8) !important; }'
       ].join(' ');
     }
     return '';
