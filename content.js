@@ -26,13 +26,13 @@
 
   function getRuleCSS(opts) {
     const rules = [
-      `font-family: "OpenDyslexic", sans-serif !important`
+      `font-family: "OpenDyslexic", sans-serif !important`,
+      `letter-spacing: ${(opts.letterSpacing / 100).toFixed(2)}em !important`,
+      `word-spacing: ${(opts.wordSpacing / 100).toFixed(2)}em !important`,
+      `line-height: ${(opts.lineHeight / 100).toFixed(1)} !important`
     ];
     if (opts.bold) rules.push(`font-weight: bold !important`);
     if (opts.fontSize !== 100) rules.push(`font-size: ${opts.fontSize}% !important`);
-    if (opts.letterSpacing > 0) rules.push(`letter-spacing: ${(opts.letterSpacing / 100).toFixed(2)}em !important`);
-    if (opts.wordSpacing > 0) rules.push(`word-spacing: ${(opts.wordSpacing / 100).toFixed(2)}em !important`);
-    if (opts.lineHeight !== 100) rules.push(`line-height: ${(opts.lineHeight / 100).toFixed(1)} !important`);
     return `*, *::before, *::after { ${rules.join('; ')} }`;
   }
 
@@ -40,22 +40,16 @@
     try {
       const htmlBg = getComputedStyle(document.documentElement).backgroundColor;
       const bodyBg = document.body ? getComputedStyle(document.body).backgroundColor : '';
-      const isTransparent = (c) => !c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)';
-      const isWhite = (c) => c === 'rgb(255, 255, 255)';
-      if (isTransparent(htmlBg) && isTransparent(bodyBg)) return false;
-      if (isWhite(htmlBg) && isWhite(bodyBg)) return false;
-      if (isTransparent(htmlBg) && isWhite(bodyBg)) return false;
-      if (isWhite(htmlBg) && isTransparent(bodyBg)) return false;
-      return true;
+      const isBlank = (c) => !c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)' || c === 'rgb(255, 255, 255)';
+      return !(isBlank(htmlBg) && isBlank(bodyBg));
     } catch (e) {
       return false;
     }
   }
 
   function getBgCSS(color) {
-    const hasBg = pageHasBg();
-    if (hasBg) return '';
     if (color === 'cream') {
+      if (pageHasBg()) return '';
       return 'html { background-color: #FFF8E7 !important; }';
     }
     if (color === 'dark') {
@@ -63,7 +57,8 @@
         'html { background-color: #0d1117 !important; }',
         'html, body { color: #c9d1d9 !important; }',
         'a { color: #58a6ff !important; }',
-        'a:visited { color: #8957e5 !important; }'
+        'a:visited { color: #8957e5 !important; }',
+        'svg { filter: invert(1) hue-rotate(180deg) !important; }'
       ].join(' ');
     }
     return '';
