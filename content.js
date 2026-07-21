@@ -54,9 +54,12 @@
       return 'html { background-color: #FFF8E7 !important; }';
     }
     if (color === 'dark') {
+      const containers = 'html,body,div,section,article,header,footer,nav,main,aside,form,fieldset,table,tr,td,th,tbody,thead,tfoot,ul,ol,li,p,h1,h2,h3,h4,h5,h6,blockquote,figure,figcaption,dl,dt,dd,details,summary,address';
+      const textEls = containers + ',span,a,label,legend,caption,small,strong,em,b,i,u,s,mark,ins,del,sub,sup,q,cite,abbr,time,code,pre,kbd,samp,var,output';
       return [
         'html { background: #0d1117 none !important; color-scheme: dark !important; }',
-        '*, *::before, *::after { background: transparent none !important; color: #c9d1d9 !important; border-color: #30363d !important; }',
+        containers + ' { background: transparent none !important; }',
+        textEls + ' { color: #c9d1d9 !important; border-color: #30363d !important; }',
         'a { color: #58a6ff !important; }',
         'a:visited { color: #8957e5 !important; }',
         'input:not([type="image"]):not([type="radio"]):not([type="checkbox"]), textarea, select, button, [contenteditable] { background: #21262d none !important; }',
