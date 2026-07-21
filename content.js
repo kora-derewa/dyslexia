@@ -3,6 +3,7 @@
   let styleEl = null;
   let bgStyleEl = null;
   let enabled = true;
+  let pageLoaded = false;
 
   const DEFAULTS = {
     bold: false,
@@ -54,19 +55,19 @@
     }
     if (color === 'dark') {
       return [
-        'html { background-color: #0d1117 !important; color-scheme: dark !important; }',
-        '*, *::before, *::after { background-color: transparent !important; color: #c9d1d9 !important; border-color: #30363d !important; }',
+        'html { background: #0d1117 none !important; color-scheme: dark !important; }',
+        '*, *::before, *::after { background: transparent none !important; color: #c9d1d9 !important; border-color: #30363d !important; }',
         'a { color: #58a6ff !important; }',
         'a:visited { color: #8957e5 !important; }',
-        'input:not([type="image"]):not([type="radio"]):not([type="checkbox"]), textarea, select, button, [contenteditable] { background-color: #21262d !important; }',
-        'code, pre, kbd, samp { background-color: #161b22 !important; }',
+        'input:not([type="image"]):not([type="radio"]):not([type="checkbox"]), textarea, select, button, [contenteditable] { background: #21262d none !important; }',
+        'code, pre, kbd, samp { background: #161b22 none !important; }',
         'img:not([src*=".svg"]):not([src*="logo"]):not([src*="icon"]):not([src*="badge"]) { filter: brightness(0.8) !important; }'
       ].join(' ');
     }
     return '';
   }
 
-  function apply() {
+  function applyFont() {
     if (!enabled) return;
     if (!styleEl) {
       styleEl = document.createElement('style');
@@ -74,21 +75,34 @@
       document.documentElement.insertBefore(styleEl, document.head || document.documentElement.firstChild);
     }
     styleEl.textContent = getFontCSS() + '\n' + getRuleCSS(currentOpts);
+  }
 
-    if (currentOpts.bgColor && currentOpts.bgColor !== 'none') {
-      const bgCSS = getBgCSS(currentOpts.bgColor);
-      if (bgCSS) {
-        if (!bgStyleEl) {
-          bgStyleEl = document.createElement('style');
-          bgStyleEl.id = 'opendyslexic-bg';
-          document.documentElement.insertBefore(bgStyleEl, document.head || document.documentElement.firstChild);
-        }
-        bgStyleEl.textContent = bgCSS;
-      } else {
-        if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
+  function injectBgCSS(color) {
+    if (!enabled || !color || color === 'none') {
+      if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
+      return;
+    }
+    const css = getBgCSS(color);
+    if (css) {
+      if (!bgStyleEl) {
+        bgStyleEl = document.createElement('style');
+        bgStyleEl.id = 'opendyslexic-bg';
+        (document.head || document.documentElement).appendChild(bgStyleEl);
       }
+      bgStyleEl.textContent = css;
     } else {
       if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
+    }
+  }
+
+  function scheduleBg() {
+    if (pageLoaded) {
+      injectBgCSS(currentOpts.bgColor);
+    } else {
+      window.addEventListener('load', () => {
+        pageLoaded = true;
+        injectBgCSS(currentOpts.bgColor);
+      }, { once: true });
     }
   }
 
@@ -99,7 +113,10 @@
 
   function updateOpts(opts) {
     currentOpts = { ...DEFAULTS, ...opts };
-    if (enabled) { remove(); apply(); }
+    if (!enabled) { remove(); return; }
+    remove();
+    applyFont();
+    scheduleBg();
   }
 
   chrome.storage.sync.get(null, (data) => {
@@ -111,7 +128,6 @@
       if (v !== undefined) opts[key] = v;
     }
     updateOpts(opts);
-    if (enabled) apply();
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {
@@ -129,7 +145,7 @@
     }
     if (changed) {
       remove();
-      if (enabled) apply();
+      if (enabled) { applyFont(); scheduleBg(); }
     }
   });
 })();
