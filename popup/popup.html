@@ -1,21 +1,84 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html>
 <head>
   <meta charset="utf-8">
-  <title>OpenDyslexic</title>
+  <title>dyslexia by derewa</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <div class="container">
-    <h1>OpenDyslexic</h1>
-    <label class="switch">
-      <input type="checkbox" id="toggle">
-      <span class="slider"></span>
-    </label>
-    <p id="status-text">Włączony / Уключаны</p>
-    <div class="lang-hint">
-      <span>PL | BE</span>
+    <h1 id="title">dyslexia by derewa</h1>
+
+    <div class="toggle-row">
+      <label class="switch">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+      </label>
+      <span id="status-text">Enabled</span>
     </div>
+
+    <div class="section">
+      <label class="section-label" id="lang-label">Language</label>
+      <select id="lang-select">
+        <option value="pl">Polski</option>
+        <option value="be">Беларуская</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <details id="advanced-details">
+      <summary id="advanced-summary">Advanced options</summary>
+
+      <div class="section">
+        <label class="checkbox-row">
+          <input type="checkbox" id="opt-bold">
+          <span id="opt-bold-label">Bold text</span>
+        </label>
+      </div>
+
+      <div class="section">
+        <label class="section-label" id="opt-size-label">Font size</label>
+        <div class="slider-row">
+          <input type="range" id="opt-size" min="60" max="200" value="100" step="5">
+          <span id="opt-size-val">100%</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-label" id="opt-ls-label">Letter spacing</label>
+        <div class="slider-row">
+          <input type="range" id="opt-ls" min="0" max="30" value="5" step="1">
+          <span id="opt-ls-val">0.05em</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-label" id="opt-ws-label">Word spacing</label>
+        <div class="slider-row">
+          <input type="range" id="opt-ws" min="0" max="50" value="10" step="1">
+          <span id="opt-ws-val">0.10em</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-label" id="opt-lh-label">Line height</label>
+        <div class="slider-row">
+          <input type="range" id="opt-lh" min="100" max="250" value="150" step="5">
+          <span id="opt-lh-val">1.5</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-label" id="opt-bg-label">Background</label>
+        <select id="opt-bg">
+          <option value="none" id="bg-none">None</option>
+          <option value="cream" id="bg-cream">Cream</option>
+          <option value="dark" id="bg-dark">Dark</option>
+        </select>
+      </div>
+
+      <button id="reset-btn" class="reset-btn">Reset settings</button>
+    </details>
   </div>
   <script src="popup.js"></script>
 </body>

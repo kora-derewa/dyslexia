@@ -32,7 +32,7 @@
   "web_accessible_resources": ["fonts/*.woff2"],
   "browser_specific_settings": {
     "gecko": {
-      "id": "{dyslexia-font-extension}",
+      "id": "k_derewa@proton.me",
       "strict_min_version": "58.0"
     }
   }
