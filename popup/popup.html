@@ -18,26 +18,17 @@
     </div>
 
     <details id="settings-details" open>
-      <summary id="settings-summary">Settings</summary>
-
-      <div class="section">
-        <label class="section-label" id="lang-label">Language</label>
-        <select id="lang-select">
-          <option value="pl">Polski</option>
-          <option value="be">Беларуская</option>
-          <option value="en">English</option>
-        </select>
-      </div>
+      <summary id="settings-summary">Ustawienia</summary>
 
       <div class="section">
         <label class="checkbox-row">
           <input type="checkbox" id="opt-bold">
-          <span id="opt-bold-label">Bold text</span>
+          <span id="opt-bold-label">Pogrubienie tekstu</span>
         </label>
       </div>
 
       <div class="section">
-        <label class="section-label" id="opt-size-label">Font size</label>
+        <label class="section-label" id="opt-size-label">Rozmiar czcionki</label>
         <div class="opt-row">
           <button class="step-btn" data-target="opt-size" data-dir="-1">−</button>
           <input type="range" id="opt-size" min="90" max="110" value="100" step="1">
@@ -48,29 +39,29 @@
       </div>
 
       <div class="section">
-        <label class="section-label" id="opt-ls-label">Letter spacing</label>
+        <label class="section-label" id="opt-ls-label">Odstępy liter</label>
         <div class="opt-row">
           <button class="step-btn" data-target="opt-ls" data-dir="-1">−</button>
-          <input type="range" id="opt-ls" min="0" max="10" value="5" step="1">
+          <input type="range" id="opt-ls" min="0" max="10" value="0" step="1">
           <button class="step-btn" data-target="opt-ls" data-dir="1">+</button>
-          <input type="number" id="opt-ls-num" min="0" max="10" value="5" class="num-input" step="0.01">
+          <input type="number" id="opt-ls-num" min="0" max="10" value="0" class="num-input" step="0.01">
           <span class="num-suffix" id="opt-ls-suffix">em</span>
         </div>
       </div>
 
       <div class="section">
-        <label class="section-label" id="opt-ws-label">Word spacing</label>
+        <label class="section-label" id="opt-ws-label">Odstępy wyrazów</label>
         <div class="opt-row">
           <button class="step-btn" data-target="opt-ws" data-dir="-1">−</button>
-          <input type="range" id="opt-ws" min="0" max="15" value="10" step="1">
+          <input type="range" id="opt-ws" min="0" max="15" value="0" step="1">
           <button class="step-btn" data-target="opt-ws" data-dir="1">+</button>
-          <input type="number" id="opt-ws-num" min="0" max="15" value="10" class="num-input" step="0.01">
+          <input type="number" id="opt-ws-num" min="0" max="15" value="0" class="num-input" step="0.01">
           <span class="num-suffix" id="opt-ws-suffix">em</span>
         </div>
       </div>
 
       <div class="section">
-        <label class="section-label" id="opt-lh-label">Line height</label>
+        <label class="section-label" id="opt-lh-label">Wysokość wiersza</label>
         <div class="opt-row">
           <button class="step-btn" data-target="opt-lh" data-dir="-1">−</button>
           <input type="range" id="opt-lh" min="100" max="200" value="150" step="1">
@@ -81,15 +72,34 @@
       </div>
 
       <div class="section">
-        <label class="section-label" id="opt-bg-label">Background</label>
+        <label class="section-label" id="opt-bg-label">Tło</label>
         <select id="opt-bg">
-          <option value="none" id="bg-none">None</option>
-          <option value="cream" id="bg-cream">Cream</option>
-          <option value="dark" id="bg-dark">Dark</option>
+          <option value="none" id="bg-none">Bez zmian</option>
+          <option value="cream" id="bg-cream">Kremowe</option>
+          <option value="dark" id="bg-dark">Ciemne</option>
+        </select>
+        <p class="bg-hint" id="bg-hint"></p>
+      </div>
+    </details>
+
+    <div class="undo-row" id="undo-row">
+      <button class="undo-btn" id="undo-btn" title="Cofnij (Ctrl+Z)">↩</button>
+      <button class="undo-btn" id="redo-btn" title="Ponów (Ctrl+Y)">↪</button>
+    </div>
+
+    <details id="more-details">
+      <summary id="more-summary">więcej</summary>
+
+      <div class="section">
+        <label class="section-label" id="lang-label">Język</label>
+        <select id="lang-select">
+          <option value="pl">Polski</option>
+          <option value="be">Беларуская</option>
+          <option value="en">English</option>
         </select>
       </div>
 
-      <button id="reset-btn" class="reset-btn">Reset settings</button>
+      <button id="reset-btn" class="reset-btn">Resetuj ustawienia</button>
     </details>
   </div>
   <script src="popup.js"></script>

@@ -5,8 +5,8 @@ const DEFAULTS = {
   lang: 'pl',
   bold: false,
   fontSize: 100,
-  letterSpacing: 5,
-  wordSpacing: 10,
+  letterSpacing: 0,
+  wordSpacing: 0,
   lineHeight: 150,
   bgColor: 'none'
 };

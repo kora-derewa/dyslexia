@@ -7,8 +7,8 @@
   const DEFAULTS = {
     bold: false,
     fontSize: 100,
-    letterSpacing: 5,
-    wordSpacing: 10,
+    letterSpacing: 0,
+    wordSpacing: 0,
     lineHeight: 150,
     bgColor: 'none'
   };
@@ -36,15 +36,32 @@
     return `*, *::before, *::after { ${rules.join('; ')} }`;
   }
 
+  function pageHasBg() {
+    try {
+      const htmlBg = getComputedStyle(document.documentElement).backgroundColor;
+      const bodyBg = document.body ? getComputedStyle(document.body).backgroundColor : '';
+      const isTransparent = (c) => !c || c === 'transparent' || c === 'rgba(0, 0, 0, 0)';
+      const isWhite = (c) => c === 'rgb(255, 255, 255)';
+      if (isTransparent(htmlBg) && isTransparent(bodyBg)) return false;
+      if (isWhite(htmlBg) && isWhite(bodyBg)) return false;
+      if (isTransparent(htmlBg) && isWhite(bodyBg)) return false;
+      if (isWhite(htmlBg) && isTransparent(bodyBg)) return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function getBgCSS(color) {
+    const hasBg = pageHasBg();
+    if (hasBg) return '';
     if (color === 'cream') {
-      return 'html { background-color: #FFF8E7 !important; } *, *::before, *::after { background-color: transparent !important; }';
+      return 'html { background-color: #FFF8E7 !important; }';
     }
     if (color === 'dark') {
       return [
         'html { background-color: #0d1117 !important; }',
         'html, body { color: #c9d1d9 !important; }',
-        '*:not(img):not(svg):not(video):not(canvas) { background-color: transparent !important; }',
         'a { color: #58a6ff !important; }',
         'a:visited { color: #8957e5 !important; }'
       ].join(' ');
@@ -62,12 +79,17 @@
     styleEl.textContent = getFontCSS() + '\n' + getRuleCSS(currentOpts);
 
     if (currentOpts.bgColor && currentOpts.bgColor !== 'none') {
-      if (!bgStyleEl) {
-        bgStyleEl = document.createElement('style');
-        bgStyleEl.id = 'opendyslexic-bg';
-        document.documentElement.insertBefore(bgStyleEl, document.head || document.documentElement.firstChild);
+      const bgCSS = getBgCSS(currentOpts.bgColor);
+      if (bgCSS) {
+        if (!bgStyleEl) {
+          bgStyleEl = document.createElement('style');
+          bgStyleEl.id = 'opendyslexic-bg';
+          document.documentElement.insertBefore(bgStyleEl, document.head || document.documentElement.firstChild);
+        }
+        bgStyleEl.textContent = bgCSS;
+      } else {
+        if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
       }
-      bgStyleEl.textContent = getBgCSS(currentOpts.bgColor);
     } else {
       if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
     }

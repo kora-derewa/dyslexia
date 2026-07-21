@@ -176,6 +176,43 @@ select {
   flex-shrink: 0;
 }
 
+.bg-hint {
+  font-size: 10px;
+  color: #999;
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.undo-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0 0;
+}
+
+.undo-btn {
+  width: 28px;
+  height: 26px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #fff;
+  color: #555;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+}
+
+.undo-btn:hover { background: #e8edf2; }
+.undo-btn:disabled { opacity: 0.3; cursor: default; }
+
+#more-details { margin-top: 4px; }
+#more-details summary { color: #999; font-size: 11px; }
+#more-details summary:hover { color: #4A90D9; }
+#more-details[open] .section { margin-bottom: 10px; }
+
 .reset-btn {
   display: block;
   width: 100%;
