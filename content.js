@@ -66,14 +66,14 @@
     if (color === 'dark') {
       if (pageAlreadyDark()) return '';
       const containers = 'html,body,div,section,article,header,footer,nav,main,aside,form,fieldset,table,tr,td,th,tbody,thead,tfoot,ul,ol,li,p,h1,h2,h3,h4,h5,h6,blockquote,figure,figcaption,dl,dt,dd,details,summary,address';
-      const textEls = containers + ',span,a,label,legend,caption,small,strong,em,b,i,u,s,mark,ins,del,sub,sup,q,cite,abbr,time,code,pre,kbd,samp,var,output';
+      const textEls = containers + ',span,a,label,legend,caption,small,strong,em,b,i,u,s,mark,ins,del,sub,sup,q,cite,abbr,time,code,pre,kbd,samp,var,output,button';
       return [
         'html { background: #0d1117 none !important; color-scheme: dark !important; }',
         containers + ' { background: rgba(13,17,23,0.85) none !important; }',
         textEls + ' { color: #c9d1d9 !important; border-color: #30363d !important; }',
         'a { color: #58a6ff !important; }',
         'a:visited { color: #8957e5 !important; }',
-        'input:not([type="image"]):not([type="radio"]):not([type="checkbox"]), textarea, select, button, [contenteditable] { background: #21262d none !important; }',
+        'input:not([type="image"]):not([type="radio"]):not([type="checkbox"]), textarea, select, button, [contenteditable] { background: #30363d none !important; }',
         'code, pre, kbd, samp { background: #161b22 none !important; }',
         'img:not([src*=".svg"]):not([src*="logo"]):not([src*="icon"]):not([src*="badge"]) { filter: brightness(0.8) !important; }'
       ].join(' ');
