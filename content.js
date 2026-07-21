@@ -92,8 +92,10 @@
   }
 
   function injectBgCSS(color) {
+    ctmColor = color;
     if (!enabled || !color || color === 'none') {
       if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
+      if (ctmStyleEl) { ctmStyleEl.remove(); ctmStyleEl = null; }
       return;
     }
     const css = getBgCSS(color);
@@ -104,8 +106,11 @@
         (document.head || document.documentElement).appendChild(bgStyleEl);
       }
       bgStyleEl.textContent = css;
+      if (color === 'dark') rebuildCustomCSS('dark');
+      startCustomObserver();
     } else {
       if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
+      if (ctmStyleEl) { ctmStyleEl.remove(); ctmStyleEl = null; }
     }
   }
 
@@ -120,9 +125,60 @@
     }
   }
 
+  let ctmStyleEl = null;
+  let ctmObserver = null;
+  const ctmTags = new Set();
+  let ctmColor = 'none';
+
+  function discoverCustomTags() {
+    const tags = document.querySelectorAll('*');
+    const found = [];
+    tags.forEach(el => {
+      const tag = el.tagName.toLowerCase();
+      if (tag.includes('-') && !ctmTags.has(tag)) {
+        ctmTags.add(tag);
+        found.push(tag);
+      }
+    });
+    return found;
+  }
+
+  function rebuildCustomCSS(color) {
+    if (color !== 'dark' || !enabled) {
+      if (ctmStyleEl) { ctmStyleEl.remove(); ctmStyleEl = null; }
+      return;
+    }
+    const newTags = discoverCustomTags();
+    if (!newTags.length && ctmStyleEl) return;
+    const sel = Array.from(ctmTags).join(',');
+    if (!sel) return;
+    const css = `${sel} { background: rgba(13,17,23,0.85) none !important; color: #c9d1d9 !important; border-color: #30363d !important; }`;
+    if (!ctmStyleEl) {
+      ctmStyleEl = document.createElement('style');
+      ctmStyleEl.id = 'opendyslexic-ctm';
+      (document.head || document.documentElement).appendChild(ctmStyleEl);
+    }
+    ctmStyleEl.textContent = css;
+  }
+
+  let ctmTimer = null;
+  function startCustomObserver() {
+    if (ctmObserver) ctmObserver.disconnect();
+    ctmObserver = new MutationObserver(() => {
+      if (ctmColor === 'dark' && enabled) {
+        if (ctmTimer) clearTimeout(ctmTimer);
+        ctmTimer = setTimeout(() => rebuildCustomCSS('dark'), 300);
+      }
+    });
+    ctmObserver.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function remove() {
     if (styleEl) { styleEl.remove(); styleEl = null; }
     if (bgStyleEl) { bgStyleEl.remove(); bgStyleEl = null; }
+    if (ctmStyleEl) { ctmStyleEl.remove(); ctmStyleEl = null; }
+    if (ctmObserver) { ctmObserver.disconnect(); ctmObserver = null; }
+    if (ctmTimer) { clearTimeout(ctmTimer); ctmTimer = null; }
   }
 
   function updateOpts(opts) {
