@@ -76,7 +76,7 @@
       const textEls = containers + ',span,a,label,legend,caption,small,strong,em,b,i,u,s,mark,ins,del,sub,sup,q,cite,abbr,time,code,pre,kbd,samp,var,output';
       return [
         'html { background: #0d1117 none !important; color-scheme: dark !important; }',
-        containers + ' { background: transparent none !important; }',
+        containers + ' { background: rgba(13,17,23,0.85) none !important; backdrop-filter: blur(3px) !important; -webkit-backdrop-filter: blur(3px) !important; }',
         textEls + ' { color: #c9d1d9 !important; border-color: #30363d !important; }',
         'a { color: #58a6ff !important; }',
         'a:visited { color: #8957e5 !important; }',
