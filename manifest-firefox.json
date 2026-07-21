@@ -1,0 +1,39 @@
+{
+  "manifest_version": 2,
+  "name": "OpenDyslexic",
+  "version": "1.0.0",
+  "description": "Zastępuje czcionki na stronach internetowych czytelną czcionką OpenDyslexic. Замяняе шрыфты на чытэльны шрыфт OpenDyslexic.",
+  "homepage_url": "https://github.com/kora-derewa/dyslexia",
+  "author": "dyslexia-extension",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "<all_urls>"],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "web_accessible_resources": ["fonts/*.woff2"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{dyslexia-font-extension}",
+      "strict_min_version": "58.0"
+    }
+  }
+}
