@@ -48,12 +48,30 @@
     }
   }
 
+  function pageAlreadyDark() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return true;
+      const html = document.documentElement;
+      if (html.getAttribute('data-theme') === 'dark' || html.getAttribute('data-bs-theme') === 'dark') return true;
+      const bg = document.body ? getComputedStyle(document.body).backgroundColor : '';
+      if (!bg || bg === 'transparent' || bg === 'rgba(0,0,0,0)') return false;
+      const m = bg.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+      if (m) {
+        const [r, g, b] = [parseInt(m[1]), parseInt(m[2]), parseInt(m[3])];
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum < 0.3;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function getBgCSS(color) {
     if (color === 'cream') {
       if (pageHasBg()) return '';
       return 'html { background-color: #FFF8E7 !important; }';
     }
     if (color === 'dark') {
+      if (pageAlreadyDark()) return '';
       const containers = 'html,body,div,section,article,header,footer,nav,main,aside,form,fieldset,table,tr,td,th,tbody,thead,tfoot,ul,ol,li,p,h1,h2,h3,h4,h5,h6,blockquote,figure,figcaption,dl,dt,dd,details,summary,address';
       const textEls = containers + ',span,a,label,legend,caption,small,strong,em,b,i,u,s,mark,ins,del,sub,sup,q,cite,abbr,time,code,pre,kbd,samp,var,output';
       return [
